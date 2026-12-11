@@ -215,3 +215,92 @@ private:
         return parts;
     }
 };
+
+void printMenu() {
+    cout << "\n========================================\n";
+    cout << "  Office Asset Allocation Register\n";
+    cout << "========================================\n";
+    cout << "1. Add asset\n";
+    cout << "2. Add employee\n";
+    cout << "3. Allocate asset\n";
+    cout << "4. Return asset\n";
+    cout << "5. Print all assets\n";
+    cout << "6. Print assets per employee\n";
+    cout << "7. Exit\n";
+    cout << "Choose an option: ";
+}
+
+int main() {
+    AssetRegister registerLog("assets.txt");
+
+    // A small demonstration data set.
+    try {
+        registerLog.addEmployee(101, "Aarav Sharma", "Corporate Services");
+        registerLog.addEmployee(102, "Meera Patel", "Finance");
+        registerLog.addAsset("Dell Laptop", "Laptop");
+        registerLog.addAsset("HP Monitor", "Monitor");
+    } catch (const exception& error) {
+        cerr << "Initialization error: " << error.what() << endl;
+    }
+
+    int choice;
+    do {
+        printMenu();
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            cout << "Invalid menu choice.\n";
+            continue;
+        }
+
+        try {
+            if (choice == 1) {
+                cin.ignore();
+                string name, category;
+                cout << "Asset name: ";
+                getline(cin, name);
+                cout << "Category: ";
+                getline(cin, category);
+                registerLog.addAsset(name, category);
+            } else if (choice == 2) {
+                cin.ignore();
+                int id;
+                string name, department;
+                cout << "Employee ID: ";
+                cin >> id;
+                cin.ignore();
+                cout << "Employee name: ";
+                getline(cin, name);
+                cout << "Department: ";
+                getline(cin, department);
+                registerLog.addEmployee(id, name, department);
+            } else if (choice == 3) {
+                cin.ignore();
+                string tag;
+                int employeeId;
+                cout << "Asset tag: ";
+                getline(cin, tag);
+                cout << "Employee ID: ";
+                cin >> employeeId;
+                registerLog.allocateAsset(tag, employeeId);
+            } else if (choice == 4) {
+                cin.ignore();
+                string tag;
+                cout << "Asset tag: ";
+                getline(cin, tag);
+                registerLog.returnAsset(tag);
+            } else if (choice == 5) {
+                registerLog.printAssets();
+            } else if (choice == 6) {
+                registerLog.printAssetsPerEmployee();
+            } else if (choice != 7) {
+                cout << "Please choose an option from 1 to 7.\n";
+            }
+        } catch (const exception& error) {
+            cerr << "Error: " << error.what() << endl;
+        }
+    } while (choice != 7);
+
+    cout << "Exiting Office Asset Allocation Register.\n";
+    return 0;
+}
